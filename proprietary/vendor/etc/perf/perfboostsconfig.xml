@@ -805,6 +805,44 @@
             Id="0x000011A0" Type="1" Enable="true" Timeout="500" Target="ravelin"
             Resources="0x40C00000, 0x1, 0x40804000, 0xFFF, 0x40804100, 0xFFF, 0x40800000 , 0xFFF,
                       0x40800100 , 0xFFF" />   
+  
+    <AppPerfBoost>
+        <!-- 优化: 降低小核MIN_FREQ(2000->1400)让小核动态调频减少发热,
+                             GPU_MIN_POWER_LEVEL(0->1)降一档减少GPU功耗,
+                             保持大核MIN=1800保证游戏主线程性能,
+                             通过降低发热延迟温控触发, 换取更长满频运行时间. -->
+        <Package name="com.miHoYo.Yuanshen">
+            <Config
+                Id="0x00001081" Type="100" Enable="true" Timeout="0"
+                Resources="0x40800000, 1400,
+                           0x40800100, 1800,
+                           0x40804000, 0xFFFF,
+                           0x40804100, 0xFFFF,
+                           0x40C00000, 0x3,
+                           0x41000000, 2,
+                           0x40408000, 0x5,
+                           0x40C74000, 0xF0,
+                           0x42804000, 1,
+                           0x42C20000, 1,
+                           0x42C10000, 1" />
+        </Package>
 
+        <Package name="com.miHoYo.GenshinImpact">
+            <Config
+                Id="0x00001081" Type="100" Enable="true" Timeout="0"
+                Resources="0x40800000, 1400,
+                           0x40800100, 1800,
+                           0x40804000, 0xFFFF,
+                           0x40804100, 0xFFFF,
+                           0x40C00000, 0x3,
+                           0x41000000, 2,
+                           0x40408000, 0x5,
+                           0x40C74000, 0xF0,
+                           0x42804000, 1,
+                           0x42C20000, 1,
+                           0x42C10000, 1" />
+        </Package>
+    </AppPerfBoost>
+   
     </PerfBoost>        
 </BoostConfigs>
